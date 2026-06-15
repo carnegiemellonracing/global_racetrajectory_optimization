@@ -1,3 +1,5 @@
+import compat.bootstrap  # noqa: F401 — must be imported before trajectory_planning_helpers
+
 import opt_mintime_traj
 import numpy as np
 import time
@@ -7,7 +9,6 @@ import trajectory_planning_helpers as tph
 import copy
 import matplotlib.pyplot as plt
 import configparser
-import pkg_resources
 import helper_funcs_glob
 
 """
@@ -93,29 +94,10 @@ if opt_type == "mintime" and not mintime_opts["recalc_vel_profile_by_tph"] and l
                   " not allowed!")
 
 # ----------------------------------------------------------------------------------------------------------------------
-# CHECK PYTHON DEPENDENCIES --------------------------------------------------------------------------------------------
-# ----------------------------------------------------------------------------------------------------------------------
-
-# get current path
-file_paths["module"] = os.path.dirname(os.path.abspath(__file__))
-
-# read dependencies from requirements.txt
-requirements_path = os.path.join(file_paths["module"], 'requirements.txt')
-dependencies = []
-
-with open(requirements_path, 'r') as fh:
-    line = fh.readline()
-
-    while line:
-        dependencies.append(line.rstrip())
-        line = fh.readline()
-
-# check dependencies
-pkg_resources.require(dependencies)
-
-# ----------------------------------------------------------------------------------------------------------------------
 # INITIALIZATION OF PATHS ----------------------------------------------------------------------------------------------
 # ----------------------------------------------------------------------------------------------------------------------
+
+file_paths["module"] = os.path.dirname(os.path.abspath(__file__))
 
 # assemble track import path
 file_paths["track_file"] = os.path.join(file_paths["module"], "inputs", "tracks", file_paths["track_name"] + ".csv")

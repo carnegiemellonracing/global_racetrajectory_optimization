@@ -7,6 +7,11 @@ import opt_mintime_traj
 import trajectory_planning_helpers as tph
 
 
+def _concat_nlp_vector(items: list) -> np.ndarray:
+    """Flatten NLP bound/guess lists; CasADi DM scalars break np.concatenate on NumPy 2.x."""
+    return np.concatenate([np.array([float(v) for v in row], dtype=float) for row in items])
+
+
 def opt_mintime(reftrack: np.ndarray,
                 coeffs_x: np.ndarray,
                 coeffs_y: np.ndarray,
@@ -840,11 +845,11 @@ def opt_mintime(reftrack: np.ndarray,
     # concatenate NLP vectors
     w = ca.vertcat(*w)
     g = ca.vertcat(*g)
-    w0 = np.concatenate(w0)
-    lbw = np.concatenate(lbw)
-    ubw = np.concatenate(ubw)
-    lbg = np.concatenate(lbg)
-    ubg = np.concatenate(ubg)
+    w0 = _concat_nlp_vector(w0)
+    lbw = _concat_nlp_vector(lbw)
+    ubw = _concat_nlp_vector(ubw)
+    lbg = _concat_nlp_vector(lbg)
+    ubg = _concat_nlp_vector(ubg)
 
     # concatenate output vectors
     x_opt = ca.vertcat(*x_opt)
